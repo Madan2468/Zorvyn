@@ -29,6 +29,14 @@ app.use('/api', limiter);
 // Build Swagger Docs
 setupSwagger(app);
 
+// Root Welcome Route
+app.get('/', (req: Request, res: Response) => {
+  res.status(200).json({
+    status: 'success',
+    message: 'Welcome to the Zorvyn Finance Dashboard API! Navigate to /api-docs for complete Swagger documentation.',
+  });
+});
+
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
